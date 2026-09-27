@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby "3.1.2"
+ruby "3.2.4"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.0.3"
@@ -71,6 +71,12 @@ end
 group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
-  gem "selenium-webdriver"
-  gem "webdrivers"
+  # Selenium Manager (built into selenium-webdriver >= 4.6) now handles driver
+  # binaries itself, so the unmaintained "webdrivers" gem is no longer needed.
+  # It was also the reason rubyzip could not be upgraded past 2.x (webdrivers
+  # 5.3.1 caps selenium-webdriver at "< 4.11"): GHSA-47m2-wp7j-p9vc.
+  gem "selenium-webdriver", ">= 4.35"
+  # Pin the transitive rubyzip dependency to the patched version directly:
+  # GHSA-47m2-wp7j-p9vc (path traversal via Zip::Entry#extract), fixed in 3.4.0.
+  gem "rubyzip", ">= 3.4.0"
 end
